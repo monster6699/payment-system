@@ -1,0 +1,51 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: payment-server
+
+  profiles:
+    active: dev
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://xxx:3306/payment?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: xxx
+
+  sql:
+    init:
+      mode: never
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 3000
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+payment:
+  wechat:
+
+    enabled: false
+    app-id: wx_test_appid
+    mch-id: "1234567890"
+    mch-serial-no: test_serial_no
+    api-v3-key: test_api_v3_key
+    private-key-path: classpath:wechat/apiclient_key.pem
+    notify-url: http://localhost:8080/api/pay/callback/wechat
+
+logging:
+  level:
+    com.payment: debug

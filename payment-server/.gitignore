@@ -1,0 +1,26 @@
+# Build
+target/
+!target/.gitkeep
+build/
+out/
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/*.bat
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.settings/
+.classpath
+.project
+
+# Spring Boot
+*.pid
+*.log
+
+# Local config
+application-local.yml
+application-local.yaml
